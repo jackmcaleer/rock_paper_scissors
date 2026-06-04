@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+                
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function getComputerChoice(compPick){
+            if (compPick === 0){
+
+                return "rock";
+            }
+
+            else if (compPick === 1){
+
+                return "scissors";
+            }
+
+            else{
+
+                return "paper";
+            }
+
+            
+        }
+
+        function getHumanChoice(humanPick){
+
+            return humanPick.toLowerCase();   
+
+        }
+
+        // const humanSelection = getHumanChoice(prompt("Type Rock, Paper or Scissors"));
+        // const computerSelection = getComputerChoice(Math.floor(Math.random() * 3));
+
+        function playRound(humanChoice, computerChoice){
+            
+                if (humanChoice == computerChoice){
+
+                    
+                    console.log("Tie " + humanChoice + " does nothing to " + computerChoice + ".");
+                }
+
+                else if ((humanChoice == "rock") && (computerChoice == "scissors") ){
+                    
+                    ++humanScore;
+                    console.log("You win! Rock beats scissors." );
+                    
+                }
+
+                else if ((humanChoice == "paper") && (computerChoice == "rock") ){
+                    
+                    ++humanScore;
+                    console.log("You win! Paper beats rock." );
+                    
+                }
+
+                else if ((humanChoice == "scissors") && (computerChoice == "paper") ){
+                    
+                    ++humanScore;
+                    console.log("You win! Scissors beats paper." );
+                    
+                }
+
+                else {
+                    ++computerScore;
+                    console.log("You Lose! " + computerChoice + " beats " + humanChoice + "." );
+
+                }
+
+            // return[humanScore, computerScore];
+
+        }
+
+        function playGame(){
+
+            for (let i = 0; i < 5; i++){
+
+                const humanSelection = getHumanChoice(prompt("Type Rock, Paper or Scissors"));
+                const computerSelection = getComputerChoice(Math.floor(Math.random() * 3));
+                playRound(humanSelection, computerSelection);
+
+            }
+
+
+
+        }
+
+        playGame();
+
+        console.log("Final Score: You: " + humanScore + " Computer: " + computerScore);
+
+        // const humanSelection = getHumanChoice(prompt("Type Rock, Paper or Scissors"));
+        // const computerSelection = getComputerChoice(Math.floor(Math.random() * 3));
+        
+        // playRound(humanSelection, computerSelection);
+
+
+
+
+        // console.log(getHumanChoice(prompt("Type Rock, Paper or Scissors")));
+        // console.log(getComputerChoice(Math.floor(Math.random() * 3)));
+
+
+    </script>
+    
+</body>
+</html>
